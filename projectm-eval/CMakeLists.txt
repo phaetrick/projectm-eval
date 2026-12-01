@@ -9,7 +9,7 @@ set(FLEX_OUTPUT_FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/Scanner.h
     )
 
-if(FLEX_FOUND)
+if(FLEX_FOUND AND NOT CMAKE_GENERATOR MATCHES "Xcode")
     # Generate lexer code
     add_custom_command(COMMAND ${FLEX_EXECUTABLE}
                        --noline
@@ -27,7 +27,7 @@ if(FLEX_FOUND)
                       )
 endif()
 
-if(BISON_FOUND)
+if(BISON_FOUND AND NOT CMAKE_GENERATOR MATCHES "Xcode")
     # Generate compiler code
     add_custom_command(COMMAND ${BISON_EXECUTABLE}
                        --defines=Compiler.h
