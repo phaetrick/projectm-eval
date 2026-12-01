@@ -6,9 +6,27 @@
  */
 #pragma once
 
+#include <stddef.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/** Allocation callbacks used by projectM-eval's internal C allocations. */
+typedef void* (*projectm_eval_malloc_fn)(size_t size);
+typedef void* (*projectm_eval_realloc_fn)(void* ptr, size_t size);
+typedef void (*projectm_eval_free_fn)(void* ptr);
+
+/**
+ * @brief Installs custom memory allocation functions.
+ *
+ * The callbacks must be thread-safe and remain valid for the lifetime of the
+ * process, or until replaced. Passing NULL for all callbacks restores the
+ * system allocator.
+ */
+void projectm_eval_set_memory_functions(projectm_eval_malloc_fn malloc_fn,
+                                        projectm_eval_realloc_fn realloc_fn,
+                                        projectm_eval_free_fn free_fn);
 
 /* Default floating-point number size in bytes (4 = float, 8 = double) */
 #ifndef PRJM_F_SIZE

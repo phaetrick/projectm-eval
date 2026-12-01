@@ -49,6 +49,8 @@ add_library(projectM_eval STATIC
             ${BISON_OUTPUT_FILES}
             ${FLEX_OUTPUT_FILES}
             CompileContext.c
+            MemoryAllocator.c
+            MemoryAllocator.h
             CompileContext.h
             Compiler.y
             CompilerFunctions.c
@@ -78,6 +80,17 @@ target_compile_definitions(projectM_eval
     PUBLIC
     PRJM_F_SIZE=${PROJECTM_EVAL_FLOAT_SIZE}
 )
+if(MSVC)
+    target_compile_options(projectM_eval
+        PRIVATE
+        /FI${CMAKE_CURRENT_SOURCE_DIR}/MemoryAllocator.h
+    )
+else()
+    target_compile_options(projectM_eval
+        PRIVATE
+        -include ${CMAKE_CURRENT_SOURCE_DIR}/MemoryAllocator.h
+    )
+endif()
 
 set_target_properties(projectM_eval PROPERTIES
                       EXPORT_NAME Eval
